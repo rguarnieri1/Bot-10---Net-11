@@ -25,7 +25,7 @@ Fonte: confronto piani TradingView aggiornato a metà 2026.
 ## Modalità A — Solo notifiche native TradingView (nessun ricevitore da gestire)
 
 Più semplice, ma senza output su console: le notifiche arrivano come
-popup nel browser, notifica push sull'app mobile, o email.
+popup nel browser o notifica push sull'app mobile.
 
 1. Apri un grafico di un titolo, es. `MIL:ENI` (cerca il ticker in alto,
    prefisso `MIL:` per Borsa Italiana).
@@ -34,7 +34,7 @@ popup nel browser, notifica push sull'app mobile, o email.
 3. Clicca sul campanello **Alert** (o tasto `Alt+A`) in alto, scegli come
    condizione lo script appena aggiunto ("FTSE MIB SMA Cross Alert" →
    qualsiasi funzione di alert).
-4. In **Notifiche**, spunta "App notification", "Pop-up" e/o "Email" (in
+4. In **Notifiche**, spunta "App notification" e/o "Pop-up" (in
    base al piano).
 5. Ripeti per ogni titolo del FTSE MIB che vuoi monitorare (richiede
    almeno il piano Essential se ne vuoi più di uno).

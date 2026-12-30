@@ -36,7 +36,8 @@ public enum RejectionReason
     ProfitBelowCommissions,
     RiskRewardTooLow,
     StopLossError,
-    AgainstBtcRegime
+    AgainstBtcRegime,
+    Sideways
 }
 
 public class AnalysisResult

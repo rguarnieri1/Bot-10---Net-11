@@ -90,6 +90,18 @@ public class Sma200Strategy
         return btcCandles.Last().Close > ema.Last();
     }
 
+    // Filtro "mercato laterale" sulla singola moneta: la chiusura deve essere almeno il 3% lontana dalla propria
+    // EMA a 5 periodi (in valore assoluto), altrimenti la moneta è laterale e il segnale viene scartato.
+    private const int SidewaysEmaPeriod = 5;
+    private const decimal MinDistanceFromEma = 0.03m;
+
+    private static bool IsSideways(List<Candle> candles)
+    {
+        var ema = TechnicalIndicators.CalculateEMA(candles.Select(c => c.Close).ToList(), SidewaysEmaPeriod);
+        return ema.Count == 0 || ema.Last() <= 0
+            || Math.Abs(candles.Last().Close - ema.Last()) / ema.Last() < MinDistanceFromEma;
+    }
+
     // btcBullish: filtro di mercato (BTC sopra la EMA50), applicato ai long solo se BtcRegimeFilterOnLong è attivo; lo short non è filtrato.
     public AnalysisResult Analyze(string symbol, List<Candle> candles, bool? btcBullish)
     {
@@ -166,6 +178,14 @@ public class Sma200Strategy
         if (stop <= 0 || stopDistance <= 0 || stopDistance / last.Close > MaxStopPercent)
         {
             result.Rejection = RejectionReason.StopLossError;
+            return result;
+        }
+
+        // Filtro mercato laterale (sulla moneta, non su BTC)
+        if (IsSideways(candles))
+        {
+            result.Signal = "Rejected - Sideways (close within 3% of EMA5)";
+            result.Rejection = RejectionReason.Sideways;
             return result;
         }
 
